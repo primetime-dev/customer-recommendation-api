@@ -10,6 +10,36 @@ Legacy-style service with its own local CI definition.
 - Build the image: `docker build -t customer-recommendation-api:dev .`
 - Apply manifests: `kubectl apply -f k8s/`
 
+## Quick Start
+
+Start the service directly:
+
+```bash
+poetry install
+PYTHONPATH=src poetry run python -m customer_recommendation_api.main
+```
+
+In another terminal, verify it is serving traffic:
+
+```bash
+curl http://127.0.0.1:8002/
+curl http://127.0.0.1:8002/health
+```
+
+Build and run the container:
+
+```bash
+docker build -t customer-recommendation-api:dev .
+docker run --rm -p 8002:8002 customer-recommendation-api:dev
+```
+
+Then verify the containerized service:
+
+```bash
+curl http://127.0.0.1:8002/
+curl http://127.0.0.1:8002/health
+```
+
 ## Endpoints
 
 - `GET /`
