@@ -1,0 +1,49 @@
+name: Recommendations CI
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.13
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Install Poetry
+        run: pip install poetry==1.8.5
+
+      - name: Install dependencies
+        run: poetry install --no-interaction --no-root
+
+      - name: Show Poetry environment
+        run: poetry env info
+
+      - name: Run pytest suite
+        run: PYTHONPATH=src poetry run pytest tests/test_app.py -q
+
+      - name: Start demo service
+        run: |
+          PYTHONPATH=src poetry run python -m customer_recommendation_api.main &
+          sleep 3
+
+      - name: Smoke check health endpoint
+        run: curl --fail http://127.0.0.1:8002/health
+
+  image-smoke:
+    runs-on: ubuntu-latest
+    needs: verify
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+
+      - name: Build local image smoke check
+        run: docker build -t customer-recommendation-api:ci .

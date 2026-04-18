@@ -1,0 +1,21 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: customer-recommendation-api
+  namespace: legacy-services
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: customer-recommendation-api
+  template:
+    metadata:
+      labels:
+        app: customer-recommendation-api
+    spec:
+      containers:
+        - name: customer-recommendation-api
+          image: ghcr.io/primetime-dev/customer-recommendation-api:latest
+          imagePullPolicy: Always
+          ports:
+            - containerPort: 8002

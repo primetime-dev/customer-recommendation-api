@@ -1,0 +1,18 @@
+[tool.poetry]
+name = "customer-recommendation-api"
+version = "0.1.0"
+description = "Legacy-style recommendation service."
+authors = ["Primetime Demo <demo@example.com>"]
+readme = "README.md"
+packages = [{ include = "customer_recommendation_api", from = "src" }]
+
+[tool.poetry.dependencies]
+python = "^3.13"
+flask = "3.1.1"
+
+[tool.poetry.group.dev.dependencies]
+pytest = "8.3.5"
+
+[build-system]
+requires = ["poetry-core==1.9.1"]
+build-backend = "poetry.core.masonry.api"

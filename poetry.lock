@@ -1,0 +1,24 @@
+# This file is intentionally committed to reinforce that this repo uses Poetry.
+
+[[package]]
+name = "flask"
+version = "3.1.1"
+description = "A simple framework for building complex web applications."
+optional = false
+python-versions = ">=3.9"
+groups = ["main"]
+files = []
+
+[[package]]
+name = "pytest"
+version = "8.3.5"
+description = "pytest: simple powerful testing with Python"
+optional = false
+python-versions = ">=3.8"
+groups = ["dev"]
+files = []
+
+[metadata]
+lock-version = "2.0"
+python-versions = "^3.13"
+content-hash = "legacy-demo-customer-recommendation-api"
