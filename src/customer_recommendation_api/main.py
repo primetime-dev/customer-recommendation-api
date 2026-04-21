@@ -21,6 +21,14 @@ def create_app() -> Flask:
 
     return app
 
+    @app.get("/test")
+    def test() -> tuple[object, int]:
+        return jsonify(
+            {"service": "customer-recommendation-api", "message": "test"}
+        ), 200
+
+    return app
+
 
 app = create_app()
 
